@@ -1,0 +1,2 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1795769861193,90,GET /products,200,OK,一个线程，只发一次请求 1-1,text,true,,305,127,1,1,http://127.0.0.1:8002/products,79,0,48

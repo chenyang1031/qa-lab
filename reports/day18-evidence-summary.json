@@ -1,0 +1,90 @@
+{
+  "report_date": "2026-11-27",
+  "timezone": "UTC+08:00",
+  "throughput_definition": "N / ((max(timeStamp + elapsed) - min(timeStamp)) / 1000); all samples including ramp-up, no steady-state-only filtering",
+  "percentile_definition": "nearest rank: sorted[ceil(N*p/100)-1]",
+  "failure_definition": "JTL success != true; response-body business assertions absent in reviewed current JMX",
+  "report_generation_git_head": "64df4c61973975391e965240c3a5afba12db66cd",
+  "historical_test_revision": "not recorded; current git HEAD is not proof of revision used in historical runs",
+  "runs": [
+    {
+      "run": "A",
+      "source": "sandbox/load/day16_20261127_155131/results.jtl",
+      "sha256": "a5e12a8a617e7f60ad8fc9fbdb3147d98f709a050773ce8d2eeb12325f26dc12",
+      "requests": 5191,
+      "failed_samples": 0,
+      "response_codes": [
+        "200"
+      ],
+      "first_start": "2026-11-27T15:52:21.159+08:00",
+      "last_completion": "2026-11-27T15:53:18.433+08:00",
+      "request_window_seconds": 57.274,
+      "request_window_rps": 90.6344938366449,
+      "avg_ms": 192.1188595646311,
+      "p50_ms": 162,
+      "p90_ms": 285,
+      "p95_ms": 339,
+      "p99_ms": 523,
+      "max_ms": 3582
+    },
+    {
+      "run": "B",
+      "source": "sandbox/load/day17_20261127_162136/results.jtl",
+      "sha256": "b1c22864f2d2d6f1966229f9a70561543430b0f07f0cee12ed0fc2025575aa89",
+      "requests": 5933,
+      "failed_samples": 0,
+      "response_codes": [
+        "200"
+      ],
+      "first_start": "2026-11-27T16:21:48.771+08:00",
+      "last_completion": "2026-11-27T16:22:47.653+08:00",
+      "request_window_seconds": 58.882,
+      "request_window_rps": 100.76084372134099,
+      "avg_ms": 164.62851845609305,
+      "p50_ms": 155,
+      "p90_ms": 233,
+      "p95_ms": 265,
+      "p99_ms": 367,
+      "max_ms": 933
+    },
+    {
+      "run": "C",
+      "source": "sandbox/load/day17_jmeter_20261127_162721/results.jtl",
+      "sha256": "e5193662c7e87911e97354ca6a3a6f4fcdc5271a0a4220fe8fd298e0cdf3e5fa",
+      "requests": 5320,
+      "failed_samples": 0,
+      "response_codes": [
+        "200"
+      ],
+      "first_start": "2026-11-27T16:27:33.501+08:00",
+      "last_completion": "2026-11-27T16:28:35.386+08:00",
+      "request_window_seconds": 61.885,
+      "request_window_rps": 85.96590450028279,
+      "avg_ms": 192.98646616541353,
+      "p50_ms": 171,
+      "p90_ms": 297,
+      "p95_ms": 351,
+      "p99_ms": 538,
+      "max_ms": 2820
+    }
+  ],
+  "other_evidence": [
+    {
+      "path": "sandbox/products_load_k8s_20t.jmx",
+      "sha256": "cafbed1a0e82a9ce2e6193d5e06398482f3da0b5e05a5897972eb7b5a7ccce87"
+    },
+    {
+      "path": "sandbox/load/day17_resources_20261127_162046.log",
+      "sha256": "c72104ab33e8ad7effa0ac529076ec237f9b406ac5e927baea76a6ed70a53af3"
+    },
+    {
+      "path": "sandbox/load/day17_jmeter_cpu_20261127_162822.log",
+      "sha256": "d8b29e5d2f63ad9a008f97059c39977ff47135bd6f90f108ee120424ac35a561"
+    }
+  ],
+  "grafana_screenshot": {
+    "path": "reports/evidence/day16-aligned-grafana.png",
+    "sha256": "f450584bfe2f1aa8833326fff1e3ca6623acfb42e1f42136c112cb7d6dc1b3b6",
+    "measurement_type": "visual estimates only"
+  }
+}

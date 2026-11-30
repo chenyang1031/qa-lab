@@ -1,0 +1,120 @@
+2026-11-27 16:20:46
+POD                           NAME    CPU(cores)   MEMORY(bytes)   
+demo-app-7d7cb5599d-9lmqc     app     3m           58Mi            
+demo-db-584c8fc4b9-kqm5d      mysql   16m          500Mi           
+demo-redis-5968759dd4-tjzkq   redis   5m           5Mi             
+2026-11-27 16:20:52
+POD                           NAME    CPU(cores)   MEMORY(bytes)   
+demo-app-7d7cb5599d-9lmqc     app     3m           58Mi            
+demo-db-584c8fc4b9-kqm5d      mysql   16m          500Mi           
+demo-redis-5968759dd4-tjzkq   redis   5m           5Mi             
+2026-11-27 16:20:57
+POD                           NAME    CPU(cores)   MEMORY(bytes)   
+demo-app-7d7cb5599d-9lmqc     app     3m           58Mi            
+demo-db-584c8fc4b9-kqm5d      mysql   43m          499Mi           
+demo-redis-5968759dd4-tjzkq   redis   7m           5Mi             
+2026-11-27 16:21:02
+POD                           NAME    CPU(cores)   MEMORY(bytes)   
+demo-app-7d7cb5599d-9lmqc     app     3m           58Mi            
+demo-db-584c8fc4b9-kqm5d      mysql   43m          499Mi           
+demo-redis-5968759dd4-tjzkq   redis   7m           5Mi             
+2026-11-27 16:21:08
+POD                           NAME    CPU(cores)   MEMORY(bytes)   
+demo-app-7d7cb5599d-9lmqc     app     3m           58Mi            
+demo-db-584c8fc4b9-kqm5d      mysql   23m          499Mi           
+demo-redis-5968759dd4-tjzkq   redis   5m           6Mi             
+2026-11-27 16:21:16
+POD                           NAME    CPU(cores)   MEMORY(bytes)   
+demo-app-7d7cb5599d-9lmqc     app     3m           58Mi            
+demo-db-584c8fc4b9-kqm5d      mysql   23m          499Mi           
+demo-redis-5968759dd4-tjzkq   redis   5m           6Mi             
+2026-11-27 16:21:21
+POD                           NAME    CPU(cores)   MEMORY(bytes)   
+demo-app-7d7cb5599d-9lmqc     app     3m           58Mi            
+demo-db-584c8fc4b9-kqm5d      mysql   23m          499Mi           
+demo-redis-5968759dd4-tjzkq   redis   5m           6Mi             
+2026-11-27 16:21:27
+POD                           NAME    CPU(cores)   MEMORY(bytes)   
+demo-app-7d7cb5599d-9lmqc     app     3m           59Mi            
+demo-db-584c8fc4b9-kqm5d      mysql   19m          499Mi           
+demo-redis-5968759dd4-tjzkq   redis   5m           5Mi             
+2026-11-27 16:21:32
+POD                           NAME    CPU(cores)   MEMORY(bytes)   
+demo-app-7d7cb5599d-9lmqc     app     3m           59Mi            
+demo-db-584c8fc4b9-kqm5d      mysql   19m          499Mi           
+demo-redis-5968759dd4-tjzkq   redis   5m           5Mi             
+2026-11-27 16:21:38
+POD                           NAME    CPU(cores)   MEMORY(bytes)   
+demo-app-7d7cb5599d-9lmqc     app     3m           59Mi            
+demo-db-584c8fc4b9-kqm5d      mysql   19m          499Mi           
+demo-redis-5968759dd4-tjzkq   redis   5m           5Mi             
+2026-11-27 16:21:44
+POD                           NAME    CPU(cores)   MEMORY(bytes)   
+demo-app-7d7cb5599d-9lmqc     app     3m           58Mi            
+demo-db-584c8fc4b9-kqm5d      mysql   52m          499Mi           
+demo-redis-5968759dd4-tjzkq   redis   8m           5Mi             
+2026-11-27 16:21:50
+POD                           NAME    CPU(cores)   MEMORY(bytes)   
+demo-app-7d7cb5599d-9lmqc     app     3m           58Mi            
+demo-db-584c8fc4b9-kqm5d      mysql   52m          499Mi           
+demo-redis-5968759dd4-tjzkq   redis   8m           5Mi             
+2026-11-27 16:21:56
+POD                           NAME    CPU(cores)   MEMORY(bytes)   
+demo-app-7d7cb5599d-9lmqc     app     142m         60Mi            
+demo-db-584c8fc4b9-kqm5d      mysql   73m          499Mi           
+demo-redis-5968759dd4-tjzkq   redis   8m           5Mi             
+2026-11-27 16:22:06
+POD                           NAME    CPU(cores)   MEMORY(bytes)   
+demo-app-7d7cb5599d-9lmqc     app     142m         60Mi            
+demo-db-584c8fc4b9-kqm5d      mysql   73m          499Mi           
+demo-redis-5968759dd4-tjzkq   redis   8m           5Mi             
+2026-11-27 16:22:12
+POD                           NAME    CPU(cores)   MEMORY(bytes)   
+demo-app-7d7cb5599d-9lmqc     app     142m         60Mi            
+demo-db-584c8fc4b9-kqm5d      mysql   73m          499Mi           
+demo-redis-5968759dd4-tjzkq   redis   8m           5Mi             
+2026-11-27 16:22:19
+POD                           NAME    CPU(cores)   MEMORY(bytes)   
+demo-app-7d7cb5599d-9lmqc     app     1116m        61Mi            
+demo-db-584c8fc4b9-kqm5d      mysql   198m         500Mi           
+demo-redis-5968759dd4-tjzkq   redis   7m           5Mi             
+2026-11-27 16:22:26
+POD                           NAME    CPU(cores)   MEMORY(bytes)   
+demo-app-7d7cb5599d-9lmqc     app     1116m        61Mi            
+demo-db-584c8fc4b9-kqm5d      mysql   198m         500Mi           
+demo-redis-5968759dd4-tjzkq   redis   7m           5Mi             
+2026-11-27 16:22:31
+POD                           NAME    CPU(cores)   MEMORY(bytes)   
+demo-app-7d7cb5599d-9lmqc     app     1116m        61Mi            
+demo-db-584c8fc4b9-kqm5d      mysql   236m         500Mi           
+demo-redis-5968759dd4-tjzkq   redis   8m           5Mi             
+2026-11-27 16:22:37
+POD                           NAME    CPU(cores)   MEMORY(bytes)   
+demo-app-7d7cb5599d-9lmqc     app     1116m        61Mi            
+demo-db-584c8fc4b9-kqm5d      mysql   236m         500Mi           
+demo-redis-5968759dd4-tjzkq   redis   8m           5Mi             
+2026-11-27 16:22:42
+POD                           NAME    CPU(cores)   MEMORY(bytes)   
+demo-app-7d7cb5599d-9lmqc     app     1116m        61Mi            
+demo-db-584c8fc4b9-kqm5d      mysql   236m         500Mi           
+demo-redis-5968759dd4-tjzkq   redis   8m           5Mi             
+2026-11-27 16:22:50
+POD                           NAME    CPU(cores)   MEMORY(bytes)   
+demo-app-7d7cb5599d-9lmqc     app     1438m        61Mi            
+demo-db-584c8fc4b9-kqm5d      mysql   193m         500Mi           
+demo-redis-5968759dd4-tjzkq   redis   8m           5Mi             
+2026-11-27 16:22:56
+POD                           NAME    CPU(cores)   MEMORY(bytes)   
+demo-app-7d7cb5599d-9lmqc     app     1438m        61Mi            
+demo-db-584c8fc4b9-kqm5d      mysql   193m         500Mi           
+demo-redis-5968759dd4-tjzkq   redis   8m           5Mi             
+2026-11-27 16:23:01
+POD                           NAME    CPU(cores)   MEMORY(bytes)   
+demo-app-7d7cb5599d-9lmqc     app     1438m        61Mi            
+demo-db-584c8fc4b9-kqm5d      mysql   193m         500Mi           
+demo-redis-5968759dd4-tjzkq   redis   8m           5Mi             
+2026-11-27 16:23:07
+POD                           NAME    CPU(cores)   MEMORY(bytes)   
+demo-app-7d7cb5599d-9lmqc     app     1481m        61Mi            
+demo-db-584c8fc4b9-kqm5d      mysql   75m          500Mi           
+demo-redis-5968759dd4-tjzkq   redis   7m           5Mi             
