@@ -55,4 +55,14 @@ jobs:
           "
 
       - name: 跑接口自动化测试
-        run: pytest -v
+        run: pytest -v --junitxml=test-results/pytest.xml
+
+      - name: 保存测试报告和服务日志
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-test-evidence
+          path: |
+            demo-shop/test-results/pytest.xml
+            demo-shop/server.log
+          if-no-files-found: warn
