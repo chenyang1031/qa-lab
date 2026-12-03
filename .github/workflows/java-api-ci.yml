@@ -1,0 +1,61 @@
+name: Java API 测试
+
+on:
+  push:
+    paths:
+    - 'java-shop/**'
+    - 'java-api-tests/**'
+    - '.github/workflows/java-api-ci.yml'
+
+jobs:
+  java-api-test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - uses: actions/setup-java@v4
+      with:
+          distribution: temurin
+          java-version: '17'
+
+    - name: 打包被测服务
+      run: mvn -B -ntp -f java-shop/pom.xml -DskipTests package
+
+    - name: 启动服务并运行 REST Assured
+      shell: bash
+      run: |
+        mkdir -p java-api-tests/target
+        java -jar java-shop/target/java-shop-0.0.1-SNAPSHOT.jar > java-api-tests/target/java-shop.log 2>&1 &
+        app_pid=$!
+        trap 'kill "$app_pid" 2>/dev/null || true' EXIT
+
+        ready=false
+        for attempt in {1..30}; do
+        if curl -fsS --max-time 2 'http://127.0.0.1:8011/api/stock/check?stock=5&quantity=5' >/dev/null 2>&1; then
+        ready=true
+        break
+        fi
+        sleep 1
+        done
+
+        if [ "$ready" != true ]; then
+        tail -n 60 java-api-tests/target/java-shop.log
+        exit 1
+        fi
+
+        mvn -B -ntp -f java-api-tests/pom.xml -DbaseUrl=http://127.0.0.1:8011 test
+
+    - name: 生成 Allure 报告
+      if: ${{ always() && hashFiles('java-api-tests/target/allure-results/*-result.json') != '' }}
+      run: mvn -B -ntp -f java-api-tests/pom.xml allure:report
+
+    - name: 上传报告和服务日志
+      if: ${{ always() }}
+      uses: actions/upload-artifact@v4
+      with:
+          name: java-api-evidence
+          path: |
+            java-api-tests/target/site/allure-maven-plugin/
+            java-api-tests/target/surefire-reports/
+            java-api-tests/target/java-shop.log
+          if-no-files-found: warn
