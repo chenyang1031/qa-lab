@@ -11,7 +11,7 @@ Day 12 修复记录(并发实战):
 
 import time
 from datetime import datetime
-
+from sqlalchemy.exc import IntegrityError
 from fastapi import HTTPException
 from sqlalchemy.orm import Session
 
@@ -44,7 +44,28 @@ def create_order(db, username, product_id, quantity, idempotency_key=None):
         .update({Product.stock: Product.stock - quantity}, synchronize_session=False)
     )
     if updated == 0:
-        raise HTTPException(status_code=400, detail=f"库存不足,剩余 {product.stock}")
+        db.rollback()
+        current_product = db.get(Product, product_id)
+
+        if idempotency_key:
+            existing = db.query(Order).filter(
+                Order.idempotency_key == idempotency_key,
+                Order.username == username,
+                Order.product_id == product_id,
+                Order.quantity == quantity,
+            ).first()
+            if existing is not None:
+                return {
+                    "order_no": existing.order_no,
+                    "username": existing.username,
+                    "product_id": existing.product_id,
+                    "quantity": existing.quantity,
+                    "remaining_stock": current_product.stock if current_product else None,
+                    "idempotent_replay": True,
+                }
+
+        remaining_stock = current_product.stock if current_product else 0
+        raise HTTPException(status_code=400, detail=f"库存不足,剩余 {remaining_stock}")
 
     time.sleep(0.2)  # 保留:修复后即使有应用层延迟也不会超卖
 
@@ -56,7 +77,31 @@ def create_order(db, username, product_id, quantity, idempotency_key=None):
         idempotency_key=idempotency_key,
     )
     db.add(order)
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError as error:
+        db.rollback()
+        if not idempotency_key or error.orig.args[:1] != (1062,):
+            raise
+
+        existing = db.query(Order).filter(
+            Order.idempotency_key == idempotency_key,
+            Order.username == username,
+            Order.product_id == product_id,
+            Order.quantity == quantity,
+        ).first()
+        if existing is None:
+            raise
+
+        existing_product = db.get(Product, existing.product_id)
+        return {
+            "order_no": existing.order_no,
+            "username": existing.username,
+            "product_id": existing.product_id,
+            "quantity": existing.quantity,
+            "remaining_stock": existing_product.stock if existing_product else None,
+            "idempotent_replay": True,
+        }
 
     product = db.get(Product, product_id)  # 提交后读真实库存
     return {
