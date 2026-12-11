@@ -13,4 +13,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check demo marker
-        run: grep -Fxq 'Gate demo: PASS' notes/ci-gate-demo.md
+     run: |
+          grep -Fxq 'Gate demo: PASS' notes/ci-gate-demo.md
