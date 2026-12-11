@@ -1,0 +1,16 @@
+name: CI gate drill
+
+on:
+  pull_request:
+    branches: [practice/ci-gate-base]
+
+permissions:
+  contents: read
+
+jobs:
+  ci-gate-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check demo marker
+        run: grep -Fxq 'Gate demo: PASS' notes/ci-gate-demo.md
